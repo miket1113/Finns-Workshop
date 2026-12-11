@@ -45,8 +45,11 @@ passed. No code changes were needed this shift.
 The terminal is named Margaret. The workshop journal, tools list and parts bin
 are started; reusable masks, timing and cursor-handling offcuts are in the bin.
 
+Watched once at full size on 2026-12-11 (80×24, seed 7): clean to the edges,
+cursor returned. No changes. Bench tidied; no leftovers to clear.
+
 ## Next
 
-Give it one full-size watch before changing anything. If the ellipses get
-dull, add one rectangular scrap using the same soft shadow mask. Keep it a
-single-file toy unless a real need says otherwise.
+Leave it be unless a real need shows up. If the ellipses get dull, add one
+rectangular scrap using the same soft shadow mask. Keep it a single-file toy
+unless a real need says otherwise.

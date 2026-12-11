@@ -1,0 +1,13 @@
+{
+  "walls": "plum",
+  "floor": "oak",
+  "rug": { "x": 200, "width": 130, "pattern": "checks", "colors": ["#6a3a2a", "#3a4a5a", "#c8a860"] },
+  "items": [
+    { "kind": "plant", "x": 118, "label": "Sprocket" },
+    { "kind": "floor-lamp", "x": 470 },
+    { "kind": "string-lights", "x": 300, "width": 260, "color": "#ffd27a" },
+    { "kind": "clock", "x": 270, "y": 20 },
+    { "kind": "pennant", "x": 470, "y": 24, "color": "#b04a3a", "label": "FINN" },
+    { "kind": "books", "x": 332 }
+  ]
+}
