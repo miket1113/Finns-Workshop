@@ -37,10 +37,13 @@ Useful for a fixed scene or a short test:
 
 No dependencies or installation. Ctrl-C exits cleanly.
 
-Checked on 2026-12-11: output dimensions, different seeds, movement between
-frames, a three-frame run, argument help, and cursor restoration after an
-actual interrupt. All passed. Useful offcuts are listed in the workshop
-parts bin.
+Checked on 2026-12-11: output dimensions, character ramp, reproducible and
+different seeds, movement between frames, fresh unseeded mobiles, a three-frame
+run, argument help, and cursor restoration after an actual interrupt. All
+passed. No code changes were needed this shift.
+
+The terminal is named Margaret. The workshop journal, tools list and parts bin
+are started; reusable masks, timing and cursor-handling offcuts are in the bin.
 
 ## Next
 
