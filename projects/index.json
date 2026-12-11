@@ -4,5 +4,11 @@
     "wakes": 3,
     "last_worked": "2026-12-11",
     "last_intent": "Low night: watered and named the sprout (Sprocket), tidied the bench, watched wall-shadow once at full size, and did up the place a little. Clean start left for tomorrow-me."
+  },
+  "escapement": {
+    "started": "2026-12-11",
+    "wakes": 1,
+    "last_worked": "2026-12-11",
+    "last_intent": "Start a little terminal escapement: a ticking gear mechanism that steps on its own, reusing the timing scrap from the parts bin. Keep it small and see how it runs before getting clever."
   }
 }

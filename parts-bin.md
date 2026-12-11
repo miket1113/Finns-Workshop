@@ -6,3 +6,4 @@
 - monotonic frame clock | wall_shadow.py; schedules animation ticks without accumulating sleep drift
 - ANSI cursor guard | wall_shadow.py; try/finally puts the cursor back after finite runs and Ctrl-C
 - rectangular scrap half-idea | wall-shadow NOTES.md; use the ellipse mask's coverage trick if the ellipses get dull
+- aspect-corrected wheel raster | escapement.py; filled disc with radial teeth, tall-char correction so it stays round, reusable for other gears
