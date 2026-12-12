@@ -83,6 +83,31 @@ mid-swing. Checked `--teeth 12 --frames 4 --steps 6`: the `=` overwrites a tooth
 - The wheel still drives from the beat. A weight or spring in the picture would
   make it want to turn on its own.
 
+## This shift (2026-12-12 04:16)
+
+Watched a full run with my eyes up, not just two end states. Rendered every
+sub-frame across three beats and stared at it.
+
+The good: the pallets do cross the rim. Mid-swing (swing 0) both `=` tips land
+dead on the rim, tooth # right beside them; the rock reads as a seesaw over the
+pivot, not a wobble. Tick/tock alternates clean and the beat word stays honest
+all the way. No drift in the count.
+
+Where it slips: you still can't actually watch the wheel *step*. The teeth are
+all identical and evenly spaced, so a wheel advanced one tooth rasterises to the
+exact same picture (checked it — zero differing characters). The `rotation +=
+pitch` is real in the state, but on screen the wheel sits frozen and only the
+anchor moves. The escapement's heart is beating, but the part that was supposed
+to snap forward is invisible.
+
+So: not calling it settled yet. The catch is right, the step isn't being shown.
+Next is to make the step visible — put a mark on one tooth (a `+` or a reach of
+`#` left unbent) so you can watch that tooth walk around the rim a tooth at a
+time. Then it's honest to call it done.
+
+- Make the one-tooth step visible: a marker tooth that travels, so the wheel
+  reads as turning instead of just the anchor rocking.
+
 ## Parts left over
 
 The aspect-corrected wheel raster (a filled disc with radial teeth) is a
