@@ -59,10 +59,11 @@ def make_frame(width, height, teeth, rotation, swing):
                 if abs(delta) <= half:
                     grid[y][x] = "#"
 
-    pivot_y = max(2, cy - radius - 3)
-    grid[pivot_y][cx] = "."
+    pivot_y = cy - radius - 3
+    if 0 <= pivot_y < height:
+        grid[pivot_y][cx] = "."
     reach = radius + 3
-    spread = radius + 1
+    spread = radius
     arm_len = math.hypot(reach, spread)
     arm_offset = math.atan2(spread, reach)
     for side in (-1, 1):
@@ -80,33 +81,33 @@ def make_frame(width, height, teeth, rotation, swing):
     return grid
 
 
-def animate(width, height, teeth, interval, frames, sound):
+def animate(width, height, teeth, interval, frames, sound, steps):
     pitch = math.tau / teeth
     amplitude = 0.3
-    rotation = 0.0
-    direction = 1.0
-    swing = 0.0
+    rotation = -pitch * 0.35
     beat = 0
+    step_interval = interval / steps
     sys.stdout.write(CLEAR + HIDE_CURSOR)
-    next_beat = time.monotonic()
+    next_frame = time.monotonic()
     try:
         while frames is None or beat < frames:
             word = "tick" if beat % 2 == 0 else "tock"
-            label = f"escapement | teeth {teeth} | beat {beat + 1} | {word}"
-            grid = make_frame(width, height, teeth, rotation, swing)
-            frame = "\n".join("".join(row) for row in grid)
-            sys.stdout.write(HOME + label + "\n" + frame)
-            if sound:
-                sys.stdout.write(BELL)
-            sys.stdout.flush()
+            for i in range(steps):
+                t = beat + i / steps
+                swing = amplitude * math.cos(math.pi * t)
+                label = f"escapement | teeth {teeth} | beat {beat + 1} | {word}"
+                grid = make_frame(width, height, teeth, rotation, swing)
+                frame = "\n".join("".join(row) for row in grid)
+                sys.stdout.write(HOME + label + "\n" + frame)
+                if sound and i == 0:
+                    sys.stdout.write(BELL)
+                sys.stdout.flush()
+                next_frame += step_interval
+                wait = next_frame - time.monotonic()
+                if wait > 0:
+                    time.sleep(wait)
             beat += 1
             rotation += pitch
-            direction *= -1
-            swing = direction * amplitude
-            next_beat += interval
-            wait = next_beat - time.monotonic()
-            if wait > 0:
-                time.sleep(wait)
     finally:
         sys.stdout.write(SHOW_CURSOR + "\n")
         sys.stdout.flush()
@@ -119,6 +120,7 @@ def parse_args():
     parser.add_argument("--width", type=int, help="frame width in characters")
     parser.add_argument("--height", type=int, help="frame height in characters")
     parser.add_argument("--frames", type=int, help="stop after this many beats")
+    parser.add_argument("--steps", type=int, default=6, help="swing frames drawn per beat")
     parser.add_argument("--tick", action="store_true", help="ring the terminal bell each beat")
     args = parser.parse_args()
     if args.teeth < 5:
@@ -131,6 +133,8 @@ def parse_args():
         parser.error("--height must be at least 12")
     if args.frames is not None and args.frames < 1:
         parser.error("--frames must be positive")
+    if args.steps < 1:
+        parser.error("--steps must be positive")
     return args
 
 
@@ -140,7 +144,7 @@ def main():
     width = args.width or max(20, min(120, terminal.columns))
     height = args.height or max(12, min(40, terminal.lines - 1))
     try:
-        animate(width, height, args.teeth, args.interval, args.frames, args.tick)
+        animate(width, height, args.teeth, args.interval, args.frames, args.tick, args.steps)
     except KeyboardInterrupt:
         pass
 

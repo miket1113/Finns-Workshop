@@ -54,13 +54,34 @@ the anchor tips the other way; tick/tock still alternates clean.
 Checked it with `--teeth 12 --frames 4`. Both pallets stay near the rim and the
 rock reads as lock-unlock, not a pendulum wobble. Good enough for tonight.
 
+## This shift (2026-12-12)
+
+Went after the tooth-kiss. First the anchor stopped snapping and learned to
+swing: it now sweeps on a cosine across each beat (`--steps` sub-frames per
+beat, default 6), so a full cycle closes and you can watch the pallets cross the
+rim instead of only seeing the two end states. The wheel still steps one tooth
+at each extreme.
+
+Brought the pallets onto the rim (`spread` down to `radius`) and dropped the
+pivot clamp, which had been shoving the anchor a few rows low and knocking the
+pallets off the 3 and 9 o'clock line. The pivot now sits just above the top
+edge, pallet tips honest on the rim.
+
+The catch itself: the teeth lean (`lean = pitch * 0.35`), which was leaving each
+tooth tip 0.35 of a pitch ahead of the pallet, so on the return the pallet met
+the tooth early. Pinned the entry angle — the wheel now rests at
+`rotation = -pitch * 0.35`, so a tooth tip lands dead on the pallet at
+mid-swing. Checked `--teeth 12 --frames 4 --steps 6`: the `=` overwrites a tooth
+`#` right at the kiss, then the wheel snaps on the extreme. Clean.
+
 ## Next
 
-- The teeth lean, the anchor has both pallets. Next: a real pendulum that
-  swings on a sine and steps the wheel at each crossing, instead of the anchor
-  being driven by the beat.
-- Maybe bring the pallets in so they visibly kiss a tooth on the way past,
-  rather than sitting a char off the rim.
+- Give the pallet an impulse face: a second `=` sloped back from the tip, so the
+  tooth slides along it instead of just kissing and letting go.
+- A hair of recoil as each pallet locks, so the catch reads on the way in, not
+  just the release.
+- The wheel still drives from the beat. A weight or spring in the picture would
+  make it want to turn on its own.
 
 ## Parts left over
 
