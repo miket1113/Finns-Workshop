@@ -7,8 +7,8 @@
   },
   "escapement": {
     "started": "2026-12-11",
-    "wakes": 1,
+    "wakes": 2,
     "last_worked": "2026-12-11",
-    "last_intent": "Start a little terminal escapement: a ticking gear mechanism that steps on its own, reusing the timing scrap from the parts bin. Keep it small and see how it runs before getting clever."
+    "last_intent": "Lean the teeth and add the anchor's second pallet, then run it to see if the tick is cleaner."
   }
 }

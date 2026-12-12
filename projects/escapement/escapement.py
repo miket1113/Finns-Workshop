@@ -37,6 +37,7 @@ def make_frame(width, height, teeth, rotation, swing):
     hub = max(1, int(radius * 0.16))
     pitch = math.tau / teeth
     half = pitch * 0.24
+    lean = pitch * 0.35
 
     for y in range(height):
         for x in range(width):
@@ -51,27 +52,37 @@ def make_frame(width, height, teeth, rotation, swing):
                 grid[y][x] = "o"
             elif r <= radius:
                 a = math.atan2(2 * dy, dx)
-                delta = (a - rotation) % math.tau
+                f = (r - body) / (radius - body)
+                spine = rotation + lean * f
+                delta = (a - spine) % math.tau
                 delta = delta - round(delta / pitch) * pitch
                 if abs(delta) <= half:
                     grid[y][x] = "#"
 
-    pivot_y = max(1, cy - radius // 2 - 2)
-    length = radius // 2 + 2
-    bob_x = cx + math.sin(swing) * length
-    bob_y = pivot_y + math.cos(swing) * length
-    plot_line(grid, cx, pivot_y, bob_x, bob_y, ":")
+    pivot_y = max(2, cy - radius - 3)
     grid[pivot_y][cx] = "."
-    bx = round(bob_x)
-    by = round(bob_y)
-    if 0 <= bx < width and 0 <= by < height:
-        grid[by][bx] = "O"
+    reach = radius + 3
+    spread = radius + 1
+    arm_len = math.hypot(reach, spread)
+    arm_offset = math.atan2(spread, reach)
+    for side in (-1, 1):
+        ang = side * arm_offset + swing
+        px = cx + math.sin(ang) * arm_len
+        py = pivot_y + math.cos(ang) * arm_len
+        plot_line(grid, cx, pivot_y, px, py, ":")
+        ix = round(px)
+        iy = round(py)
+        if 0 <= iy < height and 0 <= ix < width:
+            grid[iy][ix] = "="
+            face = -side
+            if 0 <= ix + face < width:
+                grid[iy][ix + face] = "="
     return grid
 
 
 def animate(width, height, teeth, interval, frames, sound):
     pitch = math.tau / teeth
-    amplitude = 0.5
+    amplitude = 0.3
     rotation = 0.0
     direction = 1.0
     swing = 0.0

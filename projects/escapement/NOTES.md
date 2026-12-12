@@ -40,12 +40,27 @@ Fixed size, short test:
 
 `--tick` rings the terminal bell each beat if the room wants to hear it.
 
+## Later shift (2026-12-11)
+
+Leaned the teeth. The tooth spine now tilts forward as it leaves the body
+(`lean = pitch * 0.35`), so it reads as a sawtooth instead of straight spikes.
+
+Traded the single rod-and-bob for a proper two-pallet anchor. The pivot sits
+above the wheel; two arms reach down to pallets (`=`) just off the rim at the
+3 and 9 o'clock positions, facing inward. Dropped the swing from 0.5 to 0.3 so
+the anchor rocks instead of flailing. Each beat the wheel steps one tooth and
+the anchor tips the other way; tick/tock still alternates clean.
+
+Checked it with `--teeth 12 --frames 4`. Both pallets stay near the rim and the
+rock reads as lock-unlock, not a pendulum wobble. Good enough for tonight.
+
 ## Next
 
-- Lean the teeth (sawtooth, not straight spikes) so it reads as an escapement
-  instead of a sprocket.
-- Give the anchor two pallets that actually lock a tooth on screen.
-- Try a real pendulum: swing it on a sine and step the wheel at each crossing.
+- The teeth lean, the anchor has both pallets. Next: a real pendulum that
+  swings on a sine and steps the wheel at each crossing, instead of the anchor
+  being driven by the beat.
+- Maybe bring the pallets in so they visibly kiss a tooth on the way past,
+  rather than sitting a char off the rim.
 
 ## Parts left over
 
